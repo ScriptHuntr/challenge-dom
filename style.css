@@ -1,0 +1,372 @@
+/* ============================================================
+   Currency Exchange — "Engraved Banknote" design system
+   Palette:
+     --ink        #14110F   near-black engraving ink
+     --bill-green #0F3D2E   deep banknote green
+     --paper      #F3ECD8   aged cotton-paper cream
+     --gold       #C6A15B   antique gold foil
+     --serial-red #8B2635   serial-number red
+     --sage       #7C8B6F   muted engraving sage
+   Type:
+     Display : "Playfair Display" (engraved serif)
+     Body    : "Work Sans"
+     Mono    : "IBM Plex Mono" (ledger / ticker numerals)
+   ============================================================ */
+
+:root{
+  --ink: #14110f;
+  --bill-green: #0f3d2e;
+  --bill-green-dark: #0a2a20;
+  --paper: #f3ecd8;
+  --paper-dim: #e9e0c6;
+  --gold: #c6a15b;
+  --gold-bright: #e2c07f;
+  --serial-red: #8b2635;
+  --sage: #7c8b6f;
+
+  --display: "Playfair Display", "Times New Roman", serif;
+  --body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: var(--body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Scene / background ---------- */
+
+.scene{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(180deg, rgba(10,20,15,.55), rgba(6,14,10,.72)),
+    url("https://previews.123rf.com/images/maxxyustas/maxxyustas1501/maxxyustas150100027/35276201-packs-of-dollars-background-lots-of-cash-money-3d.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.vignette{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(4,10,7,.65) 100%);
+}
+
+.grain{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Engraved frame (signature element) ---------- */
+/* A layered gold/green cross-hatch mimics a guilloché security border. */
+
+.note-frame{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 9px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(45deg,  rgba(226,192,127,.9) 0 1.5px, transparent 1.5px 8px),
+    repeating-linear-gradient(-45deg, rgba(198,161,91,.55) 0 1.5px, transparent 1.5px 8px),
+    linear-gradient(160deg, var(--bill-green) 0%, var(--bill-green-dark) 100%);
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,.65),
+    0 0 0 1px rgba(226,192,127,.35);
+  animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.note-card{
+  position: relative;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 40px 34px 32px;
+  border: 1px solid rgba(20,17,15,.08);
+  background-image:
+    radial-gradient(rgba(20,17,15,.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* ---------- Header ---------- */
+
+.eyebrow{
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.title{
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--bill-green);
+  letter-spacing: .01em;
+}
+
+.title-accent{
+  display: block;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--serial-red);
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+.rule{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+.rule-line{
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.rule-mark{
+  font-family: var(--display);
+  color: var(--gold);
+  font-size: 14px;
+}
+
+/* ---------- Form ---------- */
+
+label{
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bill-green);
+  margin-bottom: 8px;
+}
+
+.amount-block{ margin-bottom: 22px; }
+
+.amount-field{
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--paper-dim);
+  border-bottom: 2px solid var(--gold);
+  border-radius: 4px;
+  padding: 0 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.amount-field:focus-within{
+  border-bottom-color: var(--serial-red);
+  box-shadow: 0 0 0 3px rgba(139,38,53,.08);
+}
+
+.currency-watermark{
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  padding-right: 10px;
+  border-right: 1px solid var(--paper-dim);
+  margin-right: 10px;
+}
+
+.amount-field input{
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 20px;
+  padding: 14px 0;
+  color: var(--ink);
+  min-width: 0;
+}
+.amount-field input::placeholder{ color: #c9c1a6; }
+
+.pair-row{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.field select{
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%230f3d2e'/></svg>") no-repeat right 12px center;
+  border: 1px solid var(--paper-dim);
+  border-radius: 4px;
+  padding: 11px 30px 11px 12px;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.field select:focus{
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198,161,91,.18);
+}
+
+.swap-btn{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--bill-green);
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .2s ease;
+  flex-shrink: 0;
+}
+.swap-btn:hover{ background: var(--bill-green-dark); }
+.swap-btn:active{ transform: scale(.92); }
+.swap-btn.spun{ transform: rotate(180deg); }
+
+/* ---------- Actions ---------- */
+
+.actions{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.seal-btn{
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.seal-ring{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--serial-red) 0%, #6d1c28 70%);
+  border: 2px dashed var(--gold-bright);
+  color: var(--paper);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -8px rgba(139,38,53,.55);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.seal-btn:hover .seal-ring{
+  transform: scale(1.04) rotate(-3deg);
+  box-shadow: 0 14px 28px -8px rgba(139,38,53,.65);
+}
+.seal-btn:active .seal-ring{ transform: scale(.96); }
+
+.ghost-btn{
+  border: 1px solid var(--bill-green);
+  background: transparent;
+  color: var(--bill-green);
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .04em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.ghost-btn:hover{ background: var(--bill-green); color: var(--paper); }
+
+/* ---------- Result ---------- */
+
+.result{
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--paper-dim);
+  text-align: center;
+}
+
+.result-ticker{
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--sage);
+}
+
+.result-amount{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 40px;
+  color: var(--bill-green);
+  letter-spacing: .01em;
+  min-height: 48px;
+}
+.result-amount.updated{ animation: stamp .35s ease; }
+
+.result-note{
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  color: #a79f86;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise{
+  from{ opacity: 0; transform: translateY(18px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stamp{
+  0%{ transform: scale(.9); opacity: .5; }
+  60%{ transform: scale(1.03); opacity: 1; }
+  100%{ transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 420px){
+  .note-card{ padding: 32px 20px 26px; }
+  .title{ font-size: 28px; }
+  .seal-ring{ width: 96px; height: 96px; font-size: 13px; }
+  .result-amount{ font-size: 32px; }
+}

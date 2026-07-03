@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Exchange — Convertisseur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="scene">
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <main class="note-frame" role="main">
+      <div class="note-card">
+
+        <p class="eyebrow">Legal&nbsp;Tender&nbsp;·&nbsp;Accepted&nbsp;Everywhere&nbsp;·&nbsp;Series&nbsp;2026</p>
+
+        <h1 class="title">Currency<span class="title-accent">Exchange</span></h1>
+
+        <div class="rule">
+          <span class="rule-line"></span>
+          <span class="rule-mark">§</span>
+          <span class="rule-line"></span>
+        </div>
+
+        <form id="converter-form" novalidate>
+
+          <div class="amount-block">
+            <label for="amount">Amount to convert</label>
+            <div class="amount-field">
+              <span class="currency-watermark" id="fromSymbol" aria-hidden="true">$</span>
+              <input type="number" id="amount" name="amount" placeholder="0.00" min="0" step="0.01" inputmode="decimal" autocomplete="off" required>
+            </div>
+          </div>
+
+          <div class="pair-row">
+            <div class="field">
+              <label for="from">From</label>
+              <select id="from" name="from"></select>
+            </div>
+
+            <button type="button" id="swap" class="swap-btn" aria-label="Swap currencies">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M7 7h11l-3.2-3.2M17 17H6l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="field">
+              <label for="to">To</label>
+              <select id="to" name="to"></select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="seal-btn">
+              <span class="seal-ring">
+                <span class="seal-label">Convert</span>
+              </span>
+            </button>
+            <button type="button" class="ghost-btn" id="resetBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="result" id="result" aria-live="polite">
+          <p class="result-ticker" id="ticker">1&nbsp;USD&nbsp;=&nbsp;1.00&nbsp;USD</p>
+          <p class="result-amount" id="resultAmount">—</p>
+          <p class="result-note">Indicative rates for demonstration purposes only.</p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
